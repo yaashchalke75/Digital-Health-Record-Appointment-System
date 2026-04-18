@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import API from "./services/api.js";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
@@ -31,6 +33,10 @@ import Profile from "./pages/Profile.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 export default function App() {
+  useEffect(() => {
+    API.get("/health").catch(() => {});
+  }, []);
+
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
